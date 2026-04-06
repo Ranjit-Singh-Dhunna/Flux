@@ -109,7 +109,7 @@ export default function UploadZone({
               textAlign: 'center'
             }}
           >
-            <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'rgba(255, 255, 255, 0.03)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
+            <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--surface-hover)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
@@ -132,7 +132,7 @@ export default function UploadZone({
               style={{
                 flex: 1,
                 padding: '12px 16px',
-                background: '#1C1C24',
+                background: 'var(--bg-card)',
                 border: '1px solid var(--border-light)',
                 borderRadius: 'var(--radius-sm)',
                 color: 'var(--text-secondary)',
@@ -156,7 +156,7 @@ export default function UploadZone({
               style={{
                 flex: 1,
                 padding: '12px 16px',
-                background: '#1C1C24',
+                background: 'var(--bg-card)',
                 border: '1px solid var(--border-light)',
                 borderRadius: 'var(--radius-sm)',
                 color: 'var(--text-secondary)',

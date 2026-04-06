@@ -1,7 +1,9 @@
 import React, { useEffect, useRef } from 'react';
+import { useTheme } from '../contexts/ThemeContext';
 
 const ASMRStaticBackground: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const { theme } = useTheme();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -20,6 +22,7 @@ const ASMRStaticBackground: React.FC = () => {
     const MAGNETIC_RADIUS = 280;
     const VORTEX_STRENGTH = 0.07;
     const PULL_STRENGTH = 0.12;
+    const isLight = theme === 'light';
 
     class Particle {
       x: number = 0;
@@ -43,9 +46,16 @@ const ASMRStaticBackground: React.FC = () => {
         this.size = Math.random() * 1.5 + 0.5;
         this.vx = (Math.random() - 0.5) * 0.2;
         this.vy = (Math.random() - 0.5) * 0.2;
+        
         const isGlass = Math.random() > 0.7;
-        this.color = isGlass ? '240, 245, 255' : '80, 80, 85';
-        this.alpha = Math.random() * 0.4 + 0.1;
+        if (isLight) {
+            this.color = isGlass ? '58, 46, 242' : '120, 120, 130'; // Blueish or Greyish
+            this.alpha = Math.random() * 0.2 + 0.05;
+        } else {
+            this.color = isGlass ? '240, 245, 255' : '80, 80, 85';
+            this.alpha = Math.random() * 0.4 + 0.1;
+        }
+        
         this.rotation = Math.random() * Math.PI * 2;
         this.rotationSpeed = (Math.random() - 0.5) * 0.05;
       }
@@ -89,7 +99,7 @@ const ASMRStaticBackground: React.FC = () => {
         const finalAlpha = Math.min(this.alpha + this.frictionGlow, 0.9);
         ctx.fillStyle = `rgba(${this.color}, ${finalAlpha})`;
         
-        if (this.frictionGlow > 0.3) {
+        if (this.frictionGlow > 0.3 && !isLight) {
           ctx.shadowBlur = 8 * this.frictionGlow;
           ctx.shadowColor = `rgba(180, 220, 255, ${this.frictionGlow})`;
         }
@@ -116,7 +126,11 @@ const ASMRStaticBackground: React.FC = () => {
     };
 
     const render = () => {
-      ctx.fillStyle = 'rgba(10, 10, 12, 0.18)';
+      if (isLight) {
+          ctx.fillStyle = 'rgba(246, 243, 237, 0.18)'; // #f6f3ed
+      } else {
+          ctx.fillStyle = 'rgba(10, 10, 12, 0.18)';
+      }
       ctx.fillRect(0, 0, width, height);
       particles.forEach(p => {
         p.update();
@@ -150,11 +164,13 @@ const ASMRStaticBackground: React.FC = () => {
       window.removeEventListener('touchmove', handleTouchMove);
       cancelAnimationFrame(animationFrameId);
     };
-  }, []);
+  }, [theme]);
 
   return (
-    <div style={{ position: 'relative', width: '100vw', height: '100vh', backgroundColor: '#0a0a0c', cursor: 'none' }}>
-      <canvas ref={canvasRef} style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, display: 'block', width: '100%', height: '100%' }} />
+    <div style={{ position: 'relative', width: '100vw', height: '100vh', backgroundColor: 'var(--bg-main)', cursor: theme === 'light' ? 'default' : 'none' }}>
+      {theme !== 'light' && (
+        <canvas ref={canvasRef} style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, display: 'block', width: '100%', height: '100%' }} />
+      )}
     </div>
   );
 };

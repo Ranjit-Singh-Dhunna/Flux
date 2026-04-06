@@ -1,6 +1,7 @@
 import { useParams, useSearchParams, useNavigate } from "react-router-dom";
 import { useEffect, useState, useCallback, useMemo } from "react";
 import { useAuth } from "../contexts/AuthContext";
+
 import { supabase, ScheduleModel } from "../lib/supabase";
 import { parseScheduleImage } from "../lib/api";
 import UploadZone from "../components/UploadZone";
@@ -15,6 +16,7 @@ export default function GroupSpace() {
   const eventName = searchParams.get('event') || 'Strategy Sync';
   const navigate = useNavigate();
   const { user } = useAuth();
+
 
   const [schedules, setSchedules] = useState<ScheduleModel[]>([]);
   const [showContributorMode, setShowContributorMode] = useState(false);
@@ -99,12 +101,12 @@ export default function GroupSpace() {
 
   if (!nameConfirmed) {
      return (
-        <div className="fade-in" style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', zIndex: 9999, background: '#000' }}>
+        <div className="fade-in" style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', zIndex: 9999, background: 'var(--bg-main)' }}>
            <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', zIndex: 0, filter: 'blur(20px)', transform: 'scale(1.1)' }}>
               <GeometricBlurMesh />
            </div>
            <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', zIndex: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <div style={{ background: 'rgba(10, 12, 16, 0.5)', backdropFilter: 'blur(32px)', WebkitBackdropFilter: 'blur(32px)', border: '1px solid rgba(255, 255, 255, 0.1)', borderRadius: 16, padding: 48, maxWidth: 400, width: '100%', textAlign: 'center', boxShadow: '0 24px 64px rgba(0,0,0,0.6)' }}>
+              <div style={{ background: 'var(--auth-pane-bg)', backdropFilter: 'blur(32px)', WebkitBackdropFilter: 'blur(32px)', border: '1px solid var(--auth-pane-border)', borderRadius: 16, padding: 48, maxWidth: 400, width: '100%', textAlign: 'center', boxShadow: 'var(--auth-pane-shadow)' }}>
               <h1 className="serif-font" style={{ fontSize: 24, marginBottom: 12 }}>Join Collective Focus</h1>
               <p style={{ color: 'var(--text-secondary)', fontSize: 13, marginBottom: 24 }}>Enter your identifier to access the {eventName} synchronization matrix.</p>
               <input 
@@ -218,9 +220,7 @@ export default function GroupSpace() {
         flexDirection: 'column', 
         justifyContent: optimalTime ? 'flex-start' : 'center', 
         alignItems: 'center', 
-        padding: '0 40px', 
-        width: '100%',
-        overflowY: 'auto'
+        width: '100%'
       }}>
       
       <div className="gs-card-container" style={{ 
@@ -241,7 +241,7 @@ export default function GroupSpace() {
             <div className="card gs-optimal-card" style={{ width: '100%', maxWidth: 800, padding: 0, display: 'flex' }}>
                
                {/* Main Display Window */}
-               <div className="gs-display-window" style={{ flex: 1.5, padding: 40, borderRight: '1px solid var(--border-light)' }}>
+               <div className="gs-display-window" style={{ flex: 1.5, padding: 40, borderRight: '1px solid var(--border-light)', background: 'var(--bg-card)' }}>
                   <div className="section-title-small" style={{ marginBottom: 16 }}>THE SELECTION</div>
                   <div style={{ fontSize: 32, color: 'var(--text-primary)', marginBottom: 24, display: 'flex', alignItems: 'center', gap: 12 }}>
                      <span style={{ color: 'var(--primary)', fontSize: 16 }}>●</span> 
@@ -273,7 +273,7 @@ export default function GroupSpace() {
                </div>
 
                {/* Right Parameters Window: Alternative Timings */}
-               <div style={{ flex: 1, padding: 40 }}>
+               <div style={{ flex: 1, padding: 40, background: 'var(--bg-card)' }}>
                   <div className="section-title-small" style={{ marginBottom: 32 }}>ALTERNATIVE WINDOWS</div>
                   
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
@@ -294,7 +294,7 @@ export default function GroupSpace() {
                                     marginLeft: '-8px',
                                     transition: 'background 0.2s'
                                  }}
-                                 onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.03)'}
+                                 onMouseEnter={(e) => e.currentTarget.style.background = 'var(--surface-hover)'}
                                  onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
                               >
                                  <div style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--text-tertiary)' }} />
@@ -313,13 +313,13 @@ export default function GroupSpace() {
             </div>
 
             <div className="gs-action-buttons" style={{ display: 'flex', gap: 16, marginTop: 40 }}>
-               <button className="btn-secondary" onClick={saveToCalendar} style={{ background: '#E0E0E0', color: '#111', padding: '16px 32px' }}>
+               <button className="btn-secondary" onClick={saveToCalendar} style={{ background: 'var(--primary)', color: '#fff', padding: '16px 32px', border: 'none' }}>
                   {loading ? <Spinner /> : "Accept and Calendar"}
                </button>
-               <button className="btn-secondary" onClick={() => setShowContributorMode(!showContributorMode)} style={{ padding: '16px 32px', border: showContributorMode ? '1px solid var(--primary)' : '1px solid var(--border-light)' }}>
+               <button className="btn-secondary" onClick={() => setShowContributorMode(!showContributorMode)} style={{ padding: '16px 32px', border: showContributorMode ? '1px solid var(--primary)' : '1px solid var(--border-light)', background: 'var(--bg-card)', color: 'var(--text-primary)' }}>
                   {showContributorMode ? "ESC CONTRIBUTOR MODE" : "➕ JOIN COLLECTIVE"}
                </button>
-               <button className="btn-secondary" onClick={() => navigator.clipboard.writeText(window.location.href)} style={{ padding: '16px 32px' }}>🔗 Copy Share Link</button>
+               <button className="btn-secondary" onClick={() => navigator.clipboard.writeText(window.location.href)} style={{ padding: '16px 32px', background: 'var(--bg-card)', border: '1px solid var(--border-light)', color: 'var(--text-primary)' }}>🔗 Copy Share Link</button>
             </div>
             <div style={{ fontSize: 11, letterSpacing: '0.05em', color: 'var(--text-secondary)', marginTop: 24, textTransform: 'uppercase' }}>
                Invitations will be dispatched immediately upon acceptance.
@@ -334,15 +334,15 @@ export default function GroupSpace() {
             maxWidth: showContributorMode ? (optimalTime ? 500 : 800) : 1100, 
             margin: (showContributorMode && optimalTime) ? '0' : '0 auto', 
             marginBottom: (showContributorMode && optimalTime) ? '0' : 40, 
-            border: '1px solid rgba(255,255,255,0.05)', 
-            background: 'rgba(10, 12, 16, 0.4)', 
+            border: '1px solid var(--border-light)', 
+            background: 'var(--auth-pane-bg)', 
             backdropFilter: 'blur(32px)', 
             WebkitBackdropFilter: 'blur(32px)', 
             marginTop: showContributorMode ? (optimalTime ? 20 : 40) : 0,
             alignSelf: (showContributorMode && optimalTime) ? 'flex-start' : 'center'
          }}>
             {!showContributorMode && (
-               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', paddingBottom: !hasUploaded ? 32 : 0, marginBottom: !hasUploaded ? 32 : 0, borderBottom: !hasUploaded ? '1px solid rgba(255,255,255,0.05)' : 'none' }}>
+               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', paddingBottom: !hasUploaded ? 32 : 0, marginBottom: !hasUploaded ? 32 : 0, borderBottom: !hasUploaded ? '1px solid var(--border-light)' : 'none' }}>
                   <h1 className="serif-font" style={{ fontSize: 42, marginBottom: 16 }}>Awaiting Sync</h1>
                   <p style={{ color: 'var(--text-secondary)', fontSize: 15, marginBottom: 32 }}>
                      Not enough overlapping schedules yet for '{eventName}'.
@@ -352,7 +352,7 @@ export default function GroupSpace() {
             )}
             
             {showContributorMode && (
-               <div className="gs-contributor-header" style={{ marginBottom: 32, paddingBottom: 24, borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+               <div className="gs-contributor-header" style={{ marginBottom: 32, paddingBottom: 24, borderBottom: '1px solid var(--border-light)' }}>
                   <h3 className="serif-font" style={{ fontSize: 24, marginBottom: 16 }}>Collective Expansion</h3>
                   <p style={{ color: 'var(--text-secondary)', fontSize: 14, marginBottom: 24 }}>Paste a schedule link from another collective to merge results, or upload a new file below.</p>
                   
@@ -362,7 +362,7 @@ export default function GroupSpace() {
                         placeholder="" 
                         value={pastedUrl}
                         onChange={(e) => setPastedUrl(e.target.value)}
-                        style={{ width: '100%', background: 'rgba(0,0,0,0.2)', border: '1px solid var(--border-light)', padding: '16px 20px', borderRadius: 8, color: '#fff', fontSize: 14 }}
+                        style={{ width: '100%', background: 'var(--bg-card)', border: '1px solid var(--border-light)', padding: '16px 20px', borderRadius: 8, color: 'var(--text-primary)', fontSize: 14 }}
                      />
                      <button 
                         disabled={pasting || !pastedUrl}
@@ -401,16 +401,17 @@ export default function GroupSpace() {
                     marginTop: 20, 
                     width: '100%', 
                     padding: 18,
-                    background: '#E0E0E0', 
-                    color: '#111', 
+                    background: 'var(--primary)', 
+                    color: '#fff', 
                     fontWeight: 600, 
                     letterSpacing: '0.05em',
-                    transition: 'all 0.3s ease'
+                    transition: 'all 0.3s ease',
+                    border: 'none'
                   }}
                >
                   {loading ? (
                     <div className="tech-loading-text" style={{ position: 'relative', padding: '0 20px', width: '100%', justifyContent: 'center' }}>
-                      <div style={{ position: 'absolute', top: 0, bottom: 0, width: '40%', background: 'linear-gradient(90deg, transparent, rgba(58, 46, 242, 0.4), transparent)', animation: 'scan-horizontal 1.5s linear infinite' }} />
+                      <div style={{ position: 'absolute', top: 0, bottom: 0, width: '40%', background: 'linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent)', animation: 'scan-horizontal 1.5s linear infinite' }} />
                       <span>INITIALIZING SYNC SEQUENCE...</span>
                     </div>
                   ) : "Execute Sync Sequence"}

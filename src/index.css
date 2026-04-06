@@ -68,26 +68,26 @@ body,
 }
 
 :root[data-theme='light'] {
-  --app-bg-gradient: linear-gradient(160deg, #EDF2FB 0%, #E2EAFC 30%, #D7E3FC 58%, #CCDBFD 78%, #ABC4FF 100%);
-  --bg-main: #EDF2FB;
-  --bg-sidebar: #E2EAFC;
-  --bg-card: #FFFFFF;
-  --bg-card-hover: #D7E3FC;
-  --border-light: rgba(44, 69, 144, 0.16);
-  --border-focus: rgba(91, 124, 250, 0.45);
+  --app-bg-gradient: #f6f3ed;
+  --bg-main: #f6f3ed;
+  --bg-sidebar: #ede7d5;
+  --bg-card: #ffffff;
+  --bg-card-hover: #ede7d5;
+  --border-light: rgba(44, 69, 144, 0.12);
+  --border-focus: rgba(91, 124, 250, 0.4);
   --primary: #3A5BC7;
   --primary-hover: #2F4FAF;
   --accent: #2C4590;
-  --surface-hover: rgba(171, 196, 255, 0.42);
-  --insight-card-bg: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(226,234,252,0.85) 100%);
-  --insight-card-border: rgba(44, 69, 144, 0.16);
-  --auth-pane-bg: linear-gradient(165deg, rgba(255,255,255,0.94) 0%, rgba(226,234,252,0.9) 100%);
-  --auth-pane-border: rgba(44, 69, 144, 0.18);
-  --auth-pane-shadow: -20px 0 60px rgba(44, 69, 144, 0.16);
-  --auth-pane-mobile-shadow: 0 -20px 60px rgba(44, 69, 144, 0.12);
-  --text-primary: #0F1E3A;
-  --text-secondary: #41557E;
-  --text-tertiary: #65779C;
+  --surface-hover: rgba(44, 69, 144, 0.05);
+  --insight-card-bg: linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(246,243,237,0.95) 100%);
+  --insight-card-border: rgba(44, 69, 144, 0.12);
+  --auth-pane-bg: linear-gradient(165deg, rgba(255,255,255,0.98) 0%, rgba(246,243,237,0.98) 100%);
+  --auth-pane-border: rgba(44, 69, 144, 0.15);
+  --auth-pane-shadow: -20px 0 60px rgba(44, 69, 144, 0.1);
+  --auth-pane-mobile-shadow: 0 -20px 60px rgba(44, 69, 144, 0.08);
+  --text-primary: #1A1A1A;
+  --text-secondary: #4A4A4A;
+  --text-tertiary: #7A7A7A;
 }
 
 /* ── Typography Enhancements ────────────────────────────────────────────── */
@@ -292,7 +292,7 @@ h1, h2, h3, .serif-font {
 
 @media (min-width: 769px) {
   .page-container {
-    padding: 3% 8% 0 !important;
+    padding: 2% 8% 0 !important;
   }
   
   .page-container.gs-page-lock {
@@ -642,8 +642,6 @@ h1, h2, h3, .serif-font {
   }
 
   .gs-scrollable-mobile {
-    overflow-y: auto !important;
-    -webkit-overflow-scrolling: touch;
     flex: 1 !important;
     width: 100% !important;
     height: calc(100dvh - 160px) !important; /* Account for topbar and bottom nav */
@@ -760,20 +758,13 @@ h1, h2, h3, .serif-font {
 
 .gs-bg-canvas {
   position: fixed;
-  top: 5vh;
-  left: 5vw;
-  width: 90vw;
-  height: 90vh;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
   z-index: -1;
-  background: #0a0a0c;
+  background: var(--bg-main);
 }
 
-@media (max-width: 768px) {
-  .gs-bg-canvas {
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-  }
-}
+
 

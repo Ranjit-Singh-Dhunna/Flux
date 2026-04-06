@@ -1,4 +1,4 @@
-import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { useTheme } from '../contexts/ThemeContext';
 
@@ -7,9 +7,6 @@ export default function DashboardLayout() {
   const navigate = useNavigate();
   const { theme, toggleTheme } = useTheme();
 
-  const isRouteActive = (path: string) => {
-    return location.pathname === path || (path === '/schedules' && location.pathname.startsWith('/g/'));
-  };
 
   const handleSignOut = async () => {
     await supabase.auth.signOut();
@@ -27,17 +24,6 @@ export default function DashboardLayout() {
             <span className="serif-font" style={{ fontSize: 26, fontStyle: 'italic', fontWeight: 600, letterSpacing: '-0.03em', color: 'var(--text-primary)' }}>Flux</span>
           </div>
 
-          <div className="top-tabs">
-            <NavLink to="/" className={`top-tab ${isRouteActive('/') ? 'active' : ''}`}>
-              Dashboard
-            </NavLink>
-            <NavLink to="/schedules" className={`top-tab ${isRouteActive('/schedules') ? 'active' : ''}`}>
-              Schedules
-            </NavLink>
-            <NavLink to="/availability" className={`top-tab ${isRouteActive('/availability') ? 'active' : ''}`}>
-              Availability
-            </NavLink>
-          </div>
 
           <div className="top-actions">
             <button
