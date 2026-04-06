@@ -130,9 +130,7 @@ export default function AuthPage() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                <span style={{ cursor: 'pointer', transition: 'color 0.2s' }} onMouseEnter={e => e.currentTarget.style.color = 'var(--text-primary)'} onMouseLeave={e => e.currentTarget.style.color = 'inherit'}>WORK</span>
                <span style={{ cursor: 'pointer', transition: 'color 0.2s' }} onMouseEnter={e => e.currentTarget.style.color = 'var(--text-primary)'} onMouseLeave={e => e.currentTarget.style.color = 'inherit'}>COMPANY</span>
-               <span style={{ cursor: 'pointer', transition: 'color 0.2s' }} onMouseEnter={e => e.currentTarget.style.color = 'var(--text-primary)'} onMouseLeave={e => e.currentTarget.style.color = 'inherit'}>CAPABILITIES</span>
             </div>
-            <div>INFO@FLUX.COM</div>
          </div>
 
          <div className="fade-in" style={{ marginTop: 'auto', marginBottom: 'auto' }}>

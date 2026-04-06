@@ -1,4 +1,5 @@
 import { useRef, useEffect, useState } from "react";
+import { useTheme } from "../contexts/ThemeContext";
 
 const fragmentShader = `
 #ifdef GL_ES
@@ -10,6 +11,7 @@ uniform vec2 u_resolution;
 uniform float u_pixelRatio;
 uniform float u_time;
 uniform int u_shape;
+uniform bool u_isLight;
 
 #define PI 3.1415926535897932384626433832795
 #define TWO_PI 6.2831853071795864769252867665590
@@ -205,10 +207,12 @@ vec3 render(vec2 st, vec2 mouse) {
     
     float shape = drawWireframe(st, u_shape, rotation, scale, thickness, blur);
     
-    vec3 color = vec3(0.9, 0.95, 1.0);
-    float dimming = 1.0 - mouseInfluence * 0.3;
+    vec3 bgColor = u_isLight ? vec3(0.965, 0.953, 0.929) : vec3(0.0, 0.0, 0.0);
+    vec3 shapeColor = u_isLight ? vec3(0.44, 0.54, 0.78) : vec3(0.9, 0.95, 1.0); // Soft dull blue for light mode, light blue for dark
     
-    color *= shape * dimming;
+    float dimming = 1.0 - mouseInfluence * 0.3;
+    vec3 color = mix(bgColor, shapeColor * dimming, shape);
+    
     float vignette = 1.0 - length(st) * 0.2;
     color *= vignette;
     color = pow(color, vec3(0.9));
@@ -238,6 +242,7 @@ void main() {
 const shapes = ["Cube", "Tetrahedron", "Octahedron"];
 
 export default function GeometricBlurMesh() {
+    const { theme } = useTheme();
     const containerRef = useRef<HTMLDivElement>(null);
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const mouseRef = useRef({ x: 0, y: 0 });
@@ -263,7 +268,13 @@ export default function GeometricBlurMesh() {
 
         if (!gl) return;
         glRef.current = gl;
-        gl.clearColor(0.0, 0.0, 0.0, 1.0);
+        
+        // Initial clear color based on theme
+        if (theme === 'light') {
+            gl.clearColor(0.965, 0.953, 0.929, 1.0); // #f6f3ed
+        } else {
+            gl.clearColor(0.0, 0.0, 0.0, 1.0);
+        }
 
         const createShader = (type: number, source: string) => {
             const shader = gl.createShader(type);
@@ -293,7 +304,8 @@ export default function GeometricBlurMesh() {
             u_resolution: gl.getUniformLocation(program, 'u_resolution'),
             u_pixelRatio: gl.getUniformLocation(program, 'u_pixelRatio'),
             u_time: gl.getUniformLocation(program, 'u_time'),
-            u_shape: gl.getUniformLocation(program, 'u_shape')
+            u_shape: gl.getUniformLocation(program, 'u_shape'),
+            u_isLight: gl.getUniformLocation(program, 'u_isLight')
         };
 
         const vertices = new Float32Array([-1, -1, 0, 1, -1, 0, -1, 1, 0, 1, 1, 0]);
@@ -390,7 +402,12 @@ export default function GeometricBlurMesh() {
             mouseDampRef.current.x += (mouseRef.current.x - mouseDampRef.current.x) * dampingFactor * deltaTime;
             mouseDampRef.current.y += (mouseRef.current.y - mouseDampRef.current.y) * dampingFactor * deltaTime;
 
-            gl.clearColor(0.0, 0.0, 0.0, 1.0);
+            // Updated clear color logic on every frame to handle theme toggling
+            if (theme === 'light') {
+                gl.clearColor(0.965, 0.953, 0.929, 1.0);
+            } else {
+                gl.clearColor(0.0, 0.0, 0.0, 1.0);
+            }
             gl.clear(gl.COLOR_BUFFER_BIT);
 
             const dpr = Math.min(window.devicePixelRatio, 2);
@@ -401,6 +418,7 @@ export default function GeometricBlurMesh() {
             if (uniformsRef.current.u_pixelRatio) gl.uniform1f(uniformsRef.current.u_pixelRatio, dpr);
             if (uniformsRef.current.u_time) gl.uniform1f(uniformsRef.current.u_time, elapsedTime);
             if (uniformsRef.current.u_shape) gl.uniform1i(uniformsRef.current.u_shape, currentShape);
+            if (uniformsRef.current.u_isLight) gl.uniform1i(uniformsRef.current.u_isLight, theme === 'light' ? 1 : 0);
 
             gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
             animationFrameRef.current = requestAnimationFrame(animate);
@@ -410,19 +428,19 @@ export default function GeometricBlurMesh() {
         return () => {
             if (animationFrameRef.current) cancelAnimationFrame(animationFrameRef.current);
         };
-    }, [currentShape]);
+    }, [currentShape, theme]);
 
     return (
         <div 
           ref={containerRef} 
-          style={{ position: 'relative', width: '100%', height: '100vh', backgroundColor: 'black', cursor: 'pointer' }}
+          style={{ position: 'relative', width: '100%', height: '100vh', backgroundColor: 'var(--bg-main)', cursor: 'pointer' }}
         >
             <canvas ref={canvasRef} style={{ width: '100%', height: '100%' }} />
             <div style={{ position: 'absolute', bottom: '3rem', left: '50%', transform: 'translateX(-50%)', pointerEvents: 'none', textAlign: 'center' }}>
-                <div style={{ color: 'rgba(255,255,255,0.2)', fontSize: '0.75rem', fontWeight: 300, letterSpacing: '0.1em' }}>
+                <div style={{ color: 'var(--text-tertiary)', opacity: 0.4, fontSize: '0.75rem', fontWeight: 300, letterSpacing: '0.1em' }}>
                     {shapes[currentShape].toUpperCase()}
                 </div>
-                <div style={{ color: 'rgba(255,255,255,0.1)', fontSize: '10px', fontWeight: 300, marginTop: '0.25rem', letterSpacing: '0.025em' }}>
+                <div style={{ color: 'var(--text-tertiary)', opacity: 0.2, fontSize: '10px', fontWeight: 300, marginTop: '0.25rem', letterSpacing: '0.025em' }}>
                     CLICK TO SWITCH
                 </div>
             </div>
