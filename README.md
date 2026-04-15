@@ -1,12 +1,3 @@
-# Schedule Reader
-
-An AI-powered React app that reads class schedule screenshots using Gemini's vision API.
-
-## Features
-
-- Upload a schedule screenshot or take a photo directly (mobile)
-- Mobile-first layout with sticky CTA, safe-area support, and camera access
-
 ## Getting Started
 
 ### 1. Install dependencies
@@ -15,25 +6,15 @@ An AI-powered React app that reads class schedule screenshots using Gemini's vis
 npm install
 ```
 
-### 2. Get a free Gemini API key
+### 2. paste my API keys on .env.local (im not using them)
 
-1. Go to [aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey)
-2. Sign in with your Google account
-3. Click **Create API key** — it's free, no credit card needed
+VITE_SUPABASE_URL=https://nhnrkvaenhpbxmdloxeb.supabase.co/
+VITE_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5obnJrdmFlbmhwYnhtZGxveGViIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUxMDE0NzQsImV4cCI6MjA5MDY3NzQ3NH0.FZYTuiWDXh6atKoFgFp7nJgbeIh1ep2ZCfA74GUvAgk
+VITE_GEMINI_API_KEY=AIzaSyD_X8vOwvloRE8PmnmcsyXNJRKIzCRsz0E
 
-### 3. Set up your API key
 
-```bash
-cp .env.example .env.local
-```
 
-Edit `.env.local`:
-
-```
-VITE_GEMINI_API_KEY=your_key_here
-```
-
-### 4. Run the dev server
+### 3. Run the dev server
 
 ```bash
 npm run dev
