@@ -39,37 +39,4 @@ VITE_GEMINI_API_KEY=your_key_here
 npm run dev
 ```
 
-### 5. Build for production
 
-```bash
-npm run build
-```
-
-**Free tier limits:** 15 requests/min · 1,500 requests/day — more than enough for personal use.
-
-## Project Structure
-
-```
-src/
-├── components/
-│   ├── CourseCard.tsx      # Individual session card
-│   ├── ResultsPanel.tsx    # Grid of all detected sessions + summary
-│   ├── SessionBadge.tsx    # LEC / TUT / LAB badge
-│   ├── Spinner.tsx         # Loading spinner
-│   └── UploadZone.tsx      # Drag-drop + camera upload area
-├── lib/
-│   └── api.ts              # Anthropic API call + prompt
-├── pages/
-│   └── ScheduleReader.tsx  # Main page
-├── App.tsx
-├── index.css               # Global styles + responsive utilities
-├── main.tsx
-├── types.ts                # Shared TypeScript interfaces
-└── vite-env.d.ts
-```
-
-## Tech Stack
-
-- [Vite](https://vitejs.dev/) + [React 18](https://react.dev/) + TypeScript
-- [Anthropic Claude API](https://docs.anthropic.com/) (vision)
-- No UI library — pure CSS with CSS custom properties
