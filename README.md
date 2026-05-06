@@ -1,23 +1,27 @@
-## Getting Started
+# Flux Repository
 
-### 1. Install dependencies
+## Overview
 
-```bash
-npm install
-```
-
-### 2. paste my API keys on .env.local (im not using them)
-
-VITE_SUPABASE_URL=https://nhnrkvaenhpbxmdloxeb.supabase.co/
-VITE_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5obnJrdmFlbmhwYnhtZGxveGViIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUxMDE0NzQsImV4cCI6MjA5MDY3NzQ3NH0.FZYTuiWDXh6atKoFgFp7nJgbeIh1ep2ZCfA74GUvAgk
-VITE_GEMINI_API_KEY=AIzaSyD_X8vOwvloRE8PmnmcsyXNJRKIzCRsz0E
+**Flux** is a powerful scheduling and calendar management tool built with modern web technologies. It provides a clean, responsive UI for viewing, adding, and managing events across multiple calendars. This repository contains the source code for the **Flux** dashboard, originally cloned from the *schedule-reader* project and now adapted for custom use.
 
 
+---
+##  Demo
+ Click the image above to watch the full demo (1:52).
+<p align="center">
+  <a href="https://youtu.be/LjIaYI_8Rxg" target="_blank">
+    <img src="https://img.youtube.com/vi/47iGQJaFOYM/hqdefault.jpg" alt="Watch Demo" width="700"/>
+  </a>
+</p>
 
-### 3. Run the dev server
+---
 
-```bash
-npm run dev
-```
+## Features
+
+- **Dynamic Schedule Viewer** – Visualize events in a daily, weekly, and monthly view.
+- **Responsive Design** – Works seamlessly on desktop and mobile devices.
+- **Customizable Themes** – Dark mode, glassmorphism effects, and smooth micro‑animations.
+- **Export / Import** – Export schedules as JSON and import from other calendar services.
+- **Extensible Architecture** – Easily add plugins for additional data sources.
 
 
