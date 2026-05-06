@@ -9,7 +9,7 @@
 ##  Demo
  Click the image above to watch the full demo (1:52).
 <p align="center">
-  <a href="https://youtu.be/LjIaYI_8Rxg" target="_blank">
+  <a href="https://youtu.be/47iGQJaFOYM" target="_blank">
     <img src="https://img.youtube.com/vi/47iGQJaFOYM/hqdefault.jpg" alt="Watch Demo" width="700"/>
   </a>
 </p>
