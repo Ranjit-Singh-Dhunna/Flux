@@ -3,7 +3,7 @@
 ## Overview
 
 **Flux** is a powerful scheduling and calendar management tool built with modern web technologies. It provides a clean, responsive UI for viewing, adding, and managing events across multiple calendars. This repository contains the source code for the **Flux** dashboard, originally cloned from the *schedule-reader* project and now adapted for custom use.
-
+Click here to view [Detailed Report](./FinalReport.pdf) 
 
 ---
 ##  Demo
